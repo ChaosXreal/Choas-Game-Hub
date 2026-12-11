@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaos’s Games</title>
+<meta name="description" content="Games made by choas_real. Pick one and play.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0e10;--line:#2a2a2f;--text:#ececec;--muted:#8d8d96;--accent:#f2b134}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 Inter,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+
+header{padding:64px 0 40px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:30px}
+.sticker{flex:0 0 auto;width:min(250px,34vw);margin:0;background:#fff;padding:8px 8px 0;border-radius:6px;transform:rotate(3deg);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.sticker img{display:block;width:100%;height:auto}
+.sticker figcaption{color:#222;font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:8px 0 9px}
+.kicker{font:600 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 clamp(3.2rem,11vw,6.6rem)/.9 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:10px 0 18px;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--accent)}
+header p{margin:0;max-width:460px;color:var(--muted)}
+
+.game{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:34px;align-items:center;padding:38px 0;border-bottom:1px solid var(--line)}
+.game:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.game:nth-of-type(even) .cover{order:2}
+.cover{display:block;overflow:hidden;border-radius:4px;background:#000}
+.cover img{display:block;width:100%;height:auto;transition:transform .5s}
+.cover:hover img{transform:scale(1.035)}
+.num{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.12em;color:var(--muted)}
+.game h2{font:700 clamp(2rem,5vw,3rem)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:6px 0 10px}
+.game p{margin:0 0 14px;color:#b9b9c0}
+.tags{font-size:.82rem;color:var(--muted);margin-bottom:20px}
+.tags b{color:var(--accent);font-weight:600}
+.play{display:inline-block;padding:11px 22px;border:2px solid var(--text);font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:.15s}
+.play:hover{background:var(--text);color:var(--bg)}
+.game.soon .cover{display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);background:transparent;color:var(--muted);font:600 15px Inter,sans-serif}
+
+
+.future{padding:46px 0 10px}
+.future h3{font:700 clamp(1.6rem,4vw,2.2rem)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
+.future .sub{color:var(--muted);margin:0 0 26px;font-size:.95rem}
+.trailer{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:34px;align-items:center;padding-bottom:44px;border-bottom:1px solid var(--line)}
+.trailer video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:4px}
+.trailer h2{font:700 clamp(2rem,5vw,3rem)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:6px 0 10px}
+.trailer p{margin:0 0 14px;color:#b9b9c0}
+
+footer{padding:34px 0 60px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:720px){
+  header{padding-top:44px;flex-direction:column-reverse;align-items:flex-start}
+  .sticker{width:180px;align-self:flex-end;margin-bottom:-6px}
+  .game,.game:nth-of-type(even){grid-template-columns:1fr;gap:18px}
+  .game:nth-of-type(even) .cover{order:0}
+  .trailer{grid-template-columns:1fr;gap:18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="kicker">Games by choas_real</div>
+    <h1>Chaos’s<br><em>Games</em></h1>
+    <p>Everything I've made, in one place. Click a game and it opens right here.</p>
+  </div>
+  <figure class="sticker"><img src="images/hello.jpg" alt="Anime girl making a heart with her hands"><figcaption>Thanks for playing!</figcaption></figure>
+</header>
+
+<main>
+
+  <!-- ===== GAME: copy this whole block to add a new one ===== -->
+  <section class="game">
+    <a class="cover" href="games/airline-tycoon-2.html"><img src="images/airline-tycoon-2.jpg" alt="Airline Tycoon 2, out now"></a>
+    <div>
+      <div class="num">01</div>
+      <h2>Airline Tycoon 2</h2>
+      <p>Start with one small plane and grow your airline across the whole world.</p>
+      <div class="tags"><b>Out now</b> &middot; Tycoon &middot; Browser</div>
+      <a class="play" href="games/airline-tycoon-2.html">Open game page</a>
+    </div>
+  </section>
+  <!-- ===== end of game block ===== -->
+
+  <section class="game">
+    <a class="cover" href="games/before-the-rain-clears.html"><img src="images/before-the-rain-clears.jpg" alt="Before the Rain Clears thumbnail"></a>
+    <div>
+      <div class="num">02</div>
+      <h2>Before the Rain Clears</h2>
+      <p>Five days. Rain and quiet resolve. A visual novel about standing beside someone when no adult will.</p>
+      <div class="tags">Visual novel &middot; Story</div>
+      <a class="play" href="games/before-the-rain-clears.html">Open game page</a>
+    </div>
+  </section>
+
+  <section class="future">
+    <h3>Future projects</h3>
+    <p class="sub">Games I'm still working on.</p>
+    <div class="trailer">
+      <video controls preload="metadata" playsinline poster="images/your-anime-store.jpg">
+        <source src="videos/your-anime-store-trailer.mp4" type="video/mp4">
+        Your browser can't play this video.
+      </video>
+      <div>
+        <div class="num">Coming soon</div>
+        <h2>Your Anime Store</h2>
+        <p>Watch the trailer.</p>
+        <div class="tags"><b>In development</b></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Made by choas_real</span>
+  <span>Discord: choas_real</span>
+</footer>
+
+</div>
+</body>
+</html>
