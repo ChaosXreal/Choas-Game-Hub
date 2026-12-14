@@ -59,7 +59,7 @@ header p{margin:0;max-width:460px;color:var(--muted)}
 .future{padding:46px 0 10px}
 .future h3{font:700 clamp(1.6rem,4vw,2.2rem)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
 .future .sub{color:var(--muted);margin:0 0 26px;font-size:.95rem}
-.trailer{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:34px;align-items:center;padding-bottom:44px;border-bottom:1px solid var(--line)}
+.trailer{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:34px;align-items:center;padding-bottom:0}
 .trailer video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:4px}
 .trailer h2{font:700 clamp(2rem,5vw,3rem)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:6px 0 10px}
 .trailer p{margin:0 0 14px;color:#b9b9c0}
@@ -67,6 +67,19 @@ header p{margin:0;max-width:460px;color:var(--muted)}
 .social{display:flex;gap:18px;flex-wrap:wrap}
 .social a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
 .social a:hover{color:var(--accent);border-color:var(--accent)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;padding:30px 0 44px;border-bottom:1px solid var(--line)}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;border-radius:4px;background:#000}
+.shots figcaption{color:var(--muted);font-size:.85rem;margin-top:8px}
+.plan{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:0 0 4px;color:#b9b9c0}
+.plan b{color:var(--text)}
+.itch{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:40px 0 44px;border-bottom:1px solid var(--line)}
+.itch h3{font:700 clamp(1.6rem,4vw,2.2rem)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px}
+.itch p{margin:0 0 6px;color:#b9b9c0;max-width:480px}
+.itch .more{font-size:.88rem;color:var(--muted)}
+.itch .more a{color:var(--text);border-bottom:1px solid var(--line);text-decoration:none}
+.itch .more a:hover{color:var(--accent);border-color:var(--accent)}
+.itch .play{flex:0 0 auto}
 footer{padding:34px 0 60px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media(max-width:720px){
@@ -75,6 +88,8 @@ footer{padding:34px 0 60px;color:var(--muted);font-size:.9rem;display:flex;justi
   .game,.game:nth-of-type(even){grid-template-columns:1fr;gap:18px}
   .game:nth-of-type(even) .cover{order:0}
   .trailer{grid-template-columns:1fr;gap:18px}
+  .shots{grid-template-columns:1fr}
+  .itch{flex-direction:column;align-items:flex-start;gap:20px}
 }
 </style>
 </head>
@@ -87,7 +102,7 @@ footer{padding:34px 0 60px;color:var(--muted);font-size:.9rem;display:flex;justi
     <h1>Chaos’s<br><em>Games</em></h1>
     <p>Everything I've made, in one place. Click a game and it opens right here.</p>
   </div>
-  <figure class="sticker"><img src="images/hello.jpg" alt="Anime girl making a heart with her hands"><figcaption>Welcome to my games!</figcaption></figure>
+  <figure class="sticker"><img src="images/hello.jpg" alt="Anime girl winking and making a heart with her hands"><figcaption>Welcome to my games!</figcaption></figure>
 </header>
 
 <main>
@@ -129,8 +144,31 @@ footer{padding:34px 0 60px;color:var(--muted);font-size:.9rem;display:flex;justi
         <h2>Your Anime Store</h2>
         <p>Open your own anime shop. Watch the trailer.</p>
         <div class="tags"><b>In development</b></div>
+        <p class="plan"><b>Future plan:</b> build a modding engine for the game, so players can make and add their own mods.</p>
       </div>
     </div>
+    <div class="shots">
+      <figure>
+        <a href="images/your-anime-store-shop.jpg" target="_blank" rel="noopener"><img src="images/your-anime-store-shop.jpg" alt="Your Anime Store: the welcome tutorial inside the shop" loading="lazy"></a>
+        <figcaption>Your first day in the shop</figcaption>
+      </figure>
+      <figure>
+        <a href="images/your-anime-store-mods.jpg" target="_blank" rel="noopener"><img src="images/your-anime-store-mods.jpg" alt="Your Anime Store: the mods menu" loading="lazy"></a>
+        <figcaption>Early look at the mods menu</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="itch">
+    <div>
+      <h3>Find me on itch.io</h3>
+      <p>Download my games, leave a rating and follow me to get updates when new ones come out.</p>
+      <div class="more">Also on itch.io:
+        <a href="https://chaosxreal.itch.io/airline-tycoon-2" target="_blank" rel="noopener">Airline Tycoon 2</a>,
+        <a href="https://chaosxreal.itch.io/before-the-rain-clears" target="_blank" rel="noopener">Before the Rain Clears</a>
+      </div>
+    </div>
+    <a class="play" href="https://chaosxreal.itch.io/" target="_blank" rel="noopener">Visit my itch.io page</a>
   </section>
 
 </main>
@@ -138,6 +176,7 @@ footer{padding:34px 0 60px;color:var(--muted);font-size:.9rem;display:flex;justi
 <footer>
   <span>Made by choas_real</span>
   <nav class="social" aria-label="Social links">
+    <a href="https://chaosxreal.itch.io/" target="_blank" rel="noopener">itch.io</a>
     <a href="https://x.com/ChaosXreal" target="_blank" rel="noopener">X / Twitter</a>
     <a href="https://bsky.app/profile/chaosxreal.bsky.social" target="_blank" rel="noopener">Bluesky</a>
     <a href="https://www.tiktok.com/@chaosxreal" target="_blank" rel="noopener">TikTok</a>
