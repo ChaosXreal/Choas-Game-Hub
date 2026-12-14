@@ -80,6 +80,17 @@ header p{margin:0;max-width:460px;color:var(--muted)}
 .itch .more a{color:var(--text);border-bottom:1px solid var(--line);text-decoration:none}
 .itch .more a:hover{color:var(--accent);border-color:var(--accent)}
 .itch .play{flex:0 0 auto}
+
+.zoomable{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.92);display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+.lb.open{display:block}
+.lb .wrapimg{min-width:100%;min-height:100%;display:flex;align-items:center;justify-content:center;padding:0}
+.lb img{display:block;max-width:96vw;max-height:94vh;width:auto;height:auto;cursor:zoom-in}
+.lb.zoomed .wrapimg{display:block}
+.lb.zoomed img{max-width:none;max-height:none;cursor:zoom-out}
+.lb .x{position:fixed;top:12px;right:16px;z-index:1001;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:400 28px/44px system-ui,sans-serif;cursor:pointer}
+.lb .x:hover{background:rgba(255,255,255,.28)}
+.lb .hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:1001;color:#cfcfd6;font-size:.82rem;background:rgba(0,0,0,.55);padding:5px 12px;border-radius:999px;pointer-events:none}
 footer{padding:34px 0 60px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media(max-width:720px){
@@ -149,12 +160,12 @@ footer{padding:34px 0 60px;color:var(--muted);font-size:.9rem;display:flex;justi
     </div>
     <div class="shots">
       <figure>
-        <a href="images/your-anime-store-shop.jpg" target="_blank" rel="noopener"><img src="images/your-anime-store-shop.jpg" alt="Your Anime Store: the welcome tutorial inside the shop" loading="lazy"></a>
-        <figcaption>Your first day in the shop</figcaption>
+        <img class="zoomable" src="images/your-anime-store-shop.jpg" alt="Your Anime Store: the welcome tutorial inside the shop" loading="lazy">
+        <figcaption>Your first day in the shop &middot; click to zoom</figcaption>
       </figure>
       <figure>
-        <a href="images/your-anime-store-mods.jpg" target="_blank" rel="noopener"><img src="images/your-anime-store-mods.jpg" alt="Your Anime Store: the mods menu" loading="lazy"></a>
-        <figcaption>Early look at the mods menu</figcaption>
+        <img class="zoomable" src="images/your-anime-store-mods.jpg" alt="Your Anime Store: the mods menu" loading="lazy">
+        <figcaption>Early look at the mods menu &middot; click to zoom</figcaption>
       </figure>
     </div>
   </section>
@@ -185,5 +196,35 @@ footer{padding:34px 0 60px;color:var(--muted);font-size:.9rem;display:flex;justi
 </footer>
 
 </div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="x" id="lbx" aria-label="Close">&times;</button>
+  <div class="wrapimg"><img id="lbimg" alt=""></div>
+  <div class="hint" id="lbhint">Click the picture to zoom in. Esc to close.</div>
+</div>
+<script>
+(function(){
+  var lb=document.getElementById("lb"), im=document.getElementById("lbimg"), hint=document.getElementById("lbhint");
+  function open(src,alt){im.src=src;im.alt=alt||"";lb.classList.remove("zoomed");lb.scrollTop=0;lb.scrollLeft=0;lb.classList.add("open");document.body.style.overflow="hidden";hint.textContent="Click the picture to zoom in. Esc to close.";}
+  function close(){lb.classList.remove("open","zoomed");document.body.style.overflow="";im.removeAttribute("src");}
+  document.querySelectorAll("img.zoomable").forEach(function(el){el.addEventListener("click",function(){open(el.src,el.alt);});});
+  im.addEventListener("click",function(e){
+    e.stopPropagation();
+    if(im.dataset.dragged){return;}
+    var r=im.getBoundingClientRect(), fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height;
+    if(lb.classList.contains("zoomed")){lb.classList.remove("zoomed");hint.textContent="Click the picture to zoom in. Esc to close.";}
+    else{lb.classList.add("zoomed");hint.textContent="Scroll or drag to look around. Click to zoom out.";
+      lb.scrollLeft=fx*im.offsetWidth-lb.clientWidth/2; lb.scrollTop=fy*im.offsetHeight-lb.clientHeight/2;}
+  });
+  lb.addEventListener("click",function(e){if(e.target===lb||e.target.classList.contains("wrapimg"))close();});
+  document.getElementById("lbx").addEventListener("click",close);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&lb.classList.contains("open"))close();});
+  // drag to pan when zoomed
+  var drag=null;
+  im.addEventListener("mousedown",function(e){if(!lb.classList.contains("zoomed"))return;drag={x:e.clientX,y:e.clientY,l:lb.scrollLeft,t:lb.scrollTop,moved:false};e.preventDefault();});
+  window.addEventListener("mousemove",function(e){if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;lb.scrollLeft=drag.l-dx;lb.scrollTop=drag.t-dy;});
+  window.addEventListener("mouseup",function(){if(drag&&drag.moved){im.dataset.dragged="1";setTimeout(function(){delete im.dataset.dragged;},0);}drag=null;});
+})();
+</script>
 </body>
 </html>
